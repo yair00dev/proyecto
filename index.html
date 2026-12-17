@@ -3,64 +3,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CineBlog | Resenas y Noticias de Peliculas</title>
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Reseñas, recomendaciones y conversaciones sobre películas que vale la pena recordar.">
+  <title>CineBlog | Historias que se quedan</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="blog.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="CineBlog, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-copy">
+          <strong>CineBlog</strong>
+          <small>Historias que se quedan</small>
+        </span>
+      </a>
 
-  <!-- Encabezado y Navegacion -->
-  <header>
-    <h1>CineBlog</h1>
-    <p>Resenas, estrenos y recomendaciones del septimo arte</p>
-    <nav>
-      <ul>
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#resenas">Resenas</a></li>
-        <li><a href="#estrenos">Proximos Estrenos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="true">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span>Menú</span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#peliculas">Películas</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a class="nav-cta" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- Contenido Principal -->
-  <main id="inicio">
-    
-    <!-- Seccion de Articulos del Blog -->
-    <section id="resenas">
-      <h2>Ultimas Resenas</h2>
-
-      <article>
-        <h3>Dune: Parte Dos - Una obra maestra visual</h3>
-        <p><small>Publicado el 17 de diciembre de 2026 | Genero: Ciencia Ficcion</small></p>
-        <p>Denis Villeneuve expande el universo de Arrakis con una fotografia impresionante, sonido envolvente y una historia epica sobre el poder y el destino.</p>
-        <a href="#">Leer resena completa</a>
-      </article>
-
-      <article>
-        <h3>Oppenheimer - El peso de la historia</h3>
-        <p><small>Publicado el 15 de diciembre de 2026 | Genero: Drama / Biologia</small></p>
-        <p>Un thriller psicologico intenso que retrata el dilema moral detras de la creacion de la bomba atomica con actuaciones memorables.</p>
-        <a href="#">Leer resena completa</a>
-      </article>
+  <main>
+    <section class="hero page-width" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Un blog para amantes del cine</p>
+        <h1 id="hero-title">Hay películas que <span>se quedan contigo.</span></h1>
+        <p class="hero-description">Reseñas honestas, historias que inspiran y recomendaciones para tu próxima noche de cine.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#peliculas">Explorar películas <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#resenas">Leer reseñas <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="hero-note-line" aria-hidden="true"></span>
+          <p>Un buen filme no termina cuando aparecen los créditos.</p>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div>
+        <div class="art-frame">
+          <span class="art-frame-top">CINEBLOG · SELECCIÓN</span>
+          <span class="art-frame-title">UNA<br>HISTORIA<br>INOLVIDABLE</span>
+          <span class="art-frame-bottom">LUZ · CÁMARA · EMOCIÓN</span>
+        </div>
+        <span class="art-star star-one">✳</span>
+        <span class="art-star star-two">✦</span>
+      </div>
     </section>
 
-    <!-- Barra Lateral -->
-    <aside>
-      <h3>Categorias</h3>
-      <ul>
-        <li><a href="#">Ciencia Ficcion</a></li>
-        <li><a href="#">Drama</a></li>
-        <li><a href="#">Terror</a></li>
-        <li><a href="#">Cine Independiente</a></li>
-      </ul>
-    </aside>
+    <section class="content-section page-width" id="peliculas" aria-labelledby="peliculas-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Para tu próxima función</p>
+          <h2 id="peliculas-title">Películas destacadas</h2>
+        </div>
+        <p class="section-intro">Tres historias distintas, elegidas para volver a mirar el cine con otros ojos.</p>
+      </div>
+      <div class="movie-grid" id="lista-peliculas" aria-live="polite"></div>
+    </section>
 
+    <section class="reviews-section" id="resenas" aria-labelledby="resenas-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Después de los créditos</p>
+            <h2 id="resenas-title">Reseñas que dan de qué hablar</h2>
+          </div>
+          <p class="section-intro">No se trata solo de contar la historia, sino de compartir lo que nos hizo sentir.</p>
+        </div>
+        <div class="review-grid" id="lista-resenas" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de Pagina -->
-  <footer id="contacto">
-    <p>&copy; 2026 CineBlog - Proyecto colaborativo Scrum</p>
+  <footer class="site-footer" id="contacto">
+    <div class="footer-inner page-width">
+      <a class="brand footer-brand" href="#inicio" aria-label="CineBlog, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">CB</span>
+        <span class="brand-copy">
+          <strong>CineBlog</strong>
+          <small>Historias que se quedan</small>
+        </span>
+      </a>
+      <p>Hecho para quienes siempre tienen una película que recomendar.</p>
+      <a class="back-to-top" href="#inicio">Volver arriba ↑</a>
+      <small class="copyright">© 2026 CineBlog · Proyecto colaborativo</small>
+    </div>
   </footer>
-
 </body>
 </html>
